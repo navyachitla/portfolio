@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navya Chitla | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        section{
+            padding:100px 10%;
+        }
+
+        /* NAVBAR */
+
+        nav{
+            width:100%;
+            position:fixed;
+            top:0;
+            left:0;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 10%;
+            background:rgba(15,23,42,0.95);
+            backdrop-filter:blur(10px);
+            z-index:1000;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        nav h2{
+            color:#38bdf8;
+            font-size:30px;
+        }
+
+        nav ul{
+            display:flex;
+            gap:30px;
+            list-style:none;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#38bdf8;
+        }
+
+        /* HERO */
+
+        .hero{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            background:linear-gradient(to right,#0f172a,#1e293b);
+            position:relative;
+        }
+
+        .hero::before{
+            content:'';
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:#38bdf8;
+            filter:blur(180px);
+            opacity:0.15;
+            border-radius:50%;
+            top:10%;
+            left:20%;
+        }
+
+        .hero-content{
+            position:relative;
+            z-index:2;
+        }
+
+        .hero h1{
+            font-size:70px;
+            margin-bottom:15px;
+        }
+
+        .hero h3{
+            color:#38bdf8;
+            font-size:32px;
+            margin-bottom:20px;
+            min-height:45px;
+        }
+
+        .hero p{
+            max-width:700px;
+            margin:auto;
+            line-height:1.8;
+            color:#cbd5e1;
+            font-size:18px;
+        }
+
+        .hero-buttons{
+            margin-top:40px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:14px 30px;
+            background:#38bdf8;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            margin:10px;
+            transition:0.3s;
+            font-weight:500;
+        }
+
+        .btn:hover{
+            transform:translateY(-5px);
+            box-shadow:0 10px 20px rgba(56,189,248,0.4);
+        }
+
+        .btn-outline{
+            background:transparent;
+            border:1px solid #38bdf8;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+            color:#38bdf8;
+            margin-bottom:10px;
+        }
+
+        .section-title p{
+            color:#cbd5e1;
+        }
+
+        /* ABOUT */
+
+        .about-content{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .about-text{
+            line-height:2;
+            color:#cbd5e1;
+        }
+
+        .about-card{
+            background:#1e293b;
+            padding:40px;
+            border-radius:20px;
+            border:1px solid rgba(255,255,255,0.1);
+            transition:0.3s;
+        }
+
+        .about-card:hover{
+            transform:translateY(-10px);
+        }
+
+        /* SKILLS */
+
+        .skills-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .skill-card{
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            transition:0.3s;
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .skill-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .skill-card h3{
+            color:#38bdf8;
+            margin-bottom:15px;
+        }
+
+        /* PROJECTS */
+
+        .projects-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:35px;
+        }
+
+        .project-card{
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            transition:0.3s;
+            border:1px solid rgba(255,255,255,0.1);
+        }
+
+        .project-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .project-card h3{
+            color:#38bdf8;
+            margin-bottom:15px;
+        }
+
+        .project-card p{
+            color:#cbd5e1;
+            line-height:1.8;
+        }
+
+        /* ACHIEVEMENTS & CERTIFICATIONS */
+
+        .achievement-list{
+            display:grid;
+            gap:25px;
+        }
+
+        .achievement-item{
+            background:#1e293b;
+            padding:25px;
+            border-left:5px solid #38bdf8;
+            border-radius:12px;
+            transition:0.3s;
+        }
+
+        .achievement-item:hover{
+            transform:translateX(10px);
+        }
+
+        /* CONTACT */
+
+        .contact-container{
+            text-align:center;
+        }
+
+        .contact-links{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:20px;
+            margin-top:40px;
+        }
+
+        .contact-links a{
+            text-decoration:none;
+            color:white;
+            background:#1e293b;
+            padding:15px 25px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .contact-links a:hover{
+            background:#38bdf8;
+        }
+
+        footer{
+            text-align:center;
+            padding:30px;
+            color:#94a3b8;
+            border-top:1px solid rgba(255,255,255,0.1);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            nav{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            .hero h1{
+                font-size:45px;
+            }
+
+            .hero h3{
+                font-size:24px;
+            }
+
+            .about-content{
+                grid-template-columns:1fr;
+            }
+
+            section{
+                padding:100px 7%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>Navya.</h2>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Navya Chitla</h1>
+
+            <h3 id="typing"></h3>
+
+            <p>
+                Passionate developer focused on creating impactful digital experiences through clean code, innovative thinking, and modern technologies.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn">View Projects</a>
+
+                <a href="./resume.pdf.pdf" class="btn btn-outline" download>
+                    Download Resume
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>Get to know more about me</p>
+        </div>
+
+        <div class="about-content">
+
+            <div class="about-text">
+
+                <p>
+                    I am an Information Technology undergraduate passionate about web development, software engineering, and innovative technologies. I enjoy building responsive and user-friendly applications that solve real-world problems.
+                </p>
+
+                <br>
+
+                <p>
+                    I continuously improve my technical and problem-solving skills through projects, certifications, coding platforms, and hackathons.
+                </p>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3 style="color:#38bdf8;margin-bottom:20px;">
+                    Education
+                </h3>
+
+                <p><strong>B.Tech in Information Technology</strong></p>
+                <p>VVIT, Guntur</p>
+                <p>CGPA: 9.0</p>
+
+                <br>
+
+                <p><strong>Intermediate (MPC)</strong></p>
+                <p>Percentage: 96.8%</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <div class="section-title">
+            <h2>Skills</h2>
+            <p>Technologies and tools I work with</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Frontend</h3>
+                <p>HTML, CSS, JavaScript, React</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Backend</h3>
+                <p>Node.js, Java, JDBC, Servlets</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Programming</h3>
+                <p>Java, Python, C, SQL</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools</h3>
+                <p>GitHub, VS Code, Eclipse</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <div class="section-title">
+            <h2>Projects</h2>
+            <p>Projects that showcase my technical skills</p>
+        </div>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <h3>LakeCare</h3>
+
+                <p>
+                    AI-based lake monitoring application using photo analysis and automated alerts for sustainable environmental management.
+                </p>
+            </div>
+
+            <div class="project-card">
+
+                <h3>Snakes and Ladders Game</h3>
+
+                <p>
+                    Interactive game developed using HTML, CSS, and JavaScript with responsive design and modern UI.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Interactive Stopwatch</h3>
+
+                <p>
+                    Stopwatch web application with timer, alarm, and settings features developed using JavaScript.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Tic-Tac-Toe Game</h3>
+
+                <p>
+                    Responsive and visually appealing Tic-Tac-Toe game with clean themed interface.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section id="achievements">
+
+        <div class="section-title">
+            <h2>Achievements</h2>
+            <p>Highlights of my academic and technical journey</p>
+        </div>
+
+        <div class="achievement-list">
+
+            <div class="achievement-item">
+                LinkedIn Learning Student Ambassador (2025)
+            </div>
+
+            <div class="achievement-item">
+                Research Fellow in 100Giga x B2 Fellowship Program
+            </div>
+
+            <div class="achievement-item">
+                Web Developer Intern at SkillCraft Technology
+            </div>
+
+            <div class="achievement-item">
+                NPTEL Elite Silver Certificates in C Programming, Python, and Java
+            </div>
+
+            <div class="achievement-item">
+                Awarded 2nd Prize in AR & VR Poster Presentation
+            </div>
+
+            <div class="achievement-item">
+                Member of ACM (Association for Computing Machinery)
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section id="certifications">
+
+        <div class="section-title">
+            <h2>Certifications</h2>
+            <p>Courses and certifications that strengthened my technical skills</p>
+        </div>
+
+        <div class="achievement-list">
+
+            <div class="achievement-item">
+                Problem Solving through C Programming — IIT Kharagpur
+            </div>
+
+            <div class="achievement-item">
+                Joy of Computing using Python — IIT Madras
+            </div>
+
+            <div class="achievement-item">
+                Programming in Java — IIT Kharagpur
+            </div>
+
+            <div class="achievement-item">
+                Programming in Modern C++ — IIT Kharagpur
+            </div>
+
+            <div class="achievement-item">
+                Generative AI — Google Cloud (24 Badges)
+            </div>
+
+            <div class="achievement-item">
+                Programming using Java — Infosys Springboard
+            </div>
+
+            <div class="achievement-item">
+                What is Generative AI — LinkedIn Learning
+            </div>
+
+            <div class="achievement-item">
+                Smart India Internal Hackathon 2025
+            </div>
+
+            <div class="achievement-item">
+                Design VENTURE — 24 Hour Design Challenge
+            </div>
+
+            <div class="achievement-item">
+                INNOVOHACK — 24 Hour Hackathon
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <div class="section-title">
+            <h2>Contact</h2>
+            <p>Let's connect and build something impactful together</p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-links">
+
+                <a href="mailto:navyachitla28@gmail.com">
+                    Email
+                </a>
+
+                <a href="https://github.com/navyachitla" target="_blank">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/navya-chitla-31b02434a" target="_blank">
+                    LinkedIn
+                </a>
+
+                <a href="https://leetcode.com/u/Navya_Chitla/" target="_blank">
+                    LeetCode
+                </a>
+
+                <a href="https://www.codechef.com/users/vvit23bq1a1276" target="_blank">
+                    CodeChef
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Navya Chitla | Portfolio Website
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const roles = [
+            "Full Stack Developer",
+            "Web Developer",
+            "Problem Solver",
+            "Tech Enthusiast"
+        ];
+
+        let roleIndex = 0;
+        let charIndex = 0;
+        let currentRole = "";
+        let isDeleting = false;
+
+        const typing = document.getElementById("typing");
+
+        function typeEffect(){
+
+            currentRole = roles[roleIndex];
+
+            if(!isDeleting){
+                typing.textContent =
+                currentRole.substring(0,charIndex++);
+            }
+            else{
+                typing.textContent =
+                currentRole.substring(0,charIndex--);
+            }
+
+            if(charIndex == currentRole.length + 1){
+                isDeleting = true;
+                setTimeout(typeEffect,1000);
+                return;
+            }
+
+            if(charIndex == 0){
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+
+            setTimeout(typeEffect,isDeleting ? 60 : 120);
+        }
+
+        typeEffect();
+
+    </script>
+
+</body>
+</html>
